@@ -1,0 +1,15 @@
+openapi: 3.0.0
+info:
+  title: Northwind Signal Payments API
+  version: 1.0.1
+paths:
+  /v1/payments:
+    get:
+      summary: List payments
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: 'http://2.25.252.236:21437/ref-target'
