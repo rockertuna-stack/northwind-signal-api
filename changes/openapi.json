@@ -2,15 +2,15 @@
   "openapi": "3.0.0",
   "info": {
     "title": "Northwind Signal Payments API",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
   "paths": {
-    "/v1/payments": {
-      "get": {
-        "summary": "List payments",
+    "/v1/refunds": {
+      "post": {
+        "summary": "Create refund",
         "responses": {
-          "200": {
-            "description": "OK"
+          "201": {
+            "description": "Created"
           }
         }
       }
@@ -18,6 +18,26 @@
     "/v1/payments/{id}": {
       "get": {
         "summary": "Get payment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/payments/{id}/status": {
+      "get": {
+        "summary": "Payment status",
         "parameters": [
           {
             "name": "id",
